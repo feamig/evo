@@ -450,9 +450,9 @@ const slides = [
     "title": "IMPRESSÃO DE TREINOS • FORMATO",
     "section": "Treinos",
     "description": "Configurações → Autoatendimento → Impressão de treino. Na seção Layout da impressão, abra Layout para impressão e escolha o modelo adequado à largura do papel. A tela de referência mostra Layout 4 (7,6 cm). Confira a prévia, se disponível, e faça uma impressão de teste para verificar as informações, linhas e grades. Salve ou confirme a alteração, se solicitado.",
-    "images": [],
+    "images": ["images/impressao-de-treinos/formato.webp"],
     "pages": [],
-    "type": "info"
+    "type": "visual"
   },
   {
     "title": "IMPRESSÃO DE TREINOS • CONFIGURAÇÕES",
