@@ -447,6 +447,22 @@ const slides = [
     "customSteps": true
   },
   {
+    "title": "IMPRESSÃO DE TREINOS • FORMATO",
+    "section": "Treinos",
+    "description": "Configurações → Autoatendimento → Impressão de treino. Na seção Layout da impressão, abra Layout para impressão e escolha o modelo adequado à largura do papel. A tela de referência mostra Layout 4 (7,6 cm). Confira a prévia, se disponível, e faça uma impressão de teste para verificar as informações, linhas e grades. Salve ou confirme a alteração, se solicitado.",
+    "images": [],
+    "pages": [],
+    "type": "info"
+  },
+  {
+    "title": "IMPRESSÃO DE TREINOS • CONFIGURAÇÕES",
+    "section": "Treinos",
+    "description": "Na mesma aba, configure o atalho de impressão no totem, a definição do professor responsável pelo primeiro treino, a reserva de aula, o registro de entradas pela impressão, a impressão do treino mais recente e as permissões para clientes inativos ou sem treino prescrito. Revise cada opção conforme as regras da academia. Não altere permissões de acesso sem autorização.",
+    "images": [],
+    "pages": [],
+    "type": "info"
+  },
+  {
     "title": "OBRIGADO PELA ATENÇÃO DE TODOS",
     "section": "Encerramento",
     "description": "“A eficiência é fazer melhor aquilo que já estamos fazendo.” — Peter Drucker",
