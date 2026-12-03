@@ -455,14 +455,6 @@ const slides = [
     "type": "visual"
   },
   {
-    "title": "IMPRESSÃO DE TREINOS • CONFIGURAÇÕES",
-    "section": "Treinos",
-    "description": "Na mesma aba, configure o atalho de impressão no totem, a definição do professor responsável pelo primeiro treino, a reserva de aula, o registro de entradas pela impressão, a impressão do treino mais recente e as permissões para clientes inativos ou sem treino prescrito. Revise cada opção conforme as regras da academia. Não altere permissões de acesso sem autorização.",
-    "images": [],
-    "pages": [],
-    "type": "info"
-  },
-  {
     "title": "OBRIGADO PELA ATENÇÃO DE TODOS",
     "section": "Encerramento",
     "description": "“A eficiência é fazer melhor aquilo que já estamos fazendo.” — Peter Drucker",
