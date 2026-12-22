@@ -114,6 +114,15 @@
 .lesson-text{scrollbar-width:thin;scrollbar-color:#7fb58c transparent}
 @media (min-width:701px) and (max-height:720px){.slide.lesson-page{padding-top:66px;padding-bottom:46px}.lesson-body:not(.text-only) .lesson-text{font-size:12.5px;line-height:1.34;gap:6px}.lesson-text .panel{padding:7px 12px}.lesson-text .panel h3{margin-bottom:3px;font-size:10px}.lesson-text .steps{gap:3px}.lesson-text .steps li:before{width:19px;height:19px;font-size:11px}.lesson-text .terms{gap:3px}.lesson-text .note{padding:6px 12px}}
 /* Abertura de capítulo */
+@media (min-width:701px) and (min-height:521px),(min-width:701px) and (pointer:fine){
+  .slide.chapter-page{grid-template-rows:minmax(0,1fr);padding:clamp(66px,10vh,104px) clamp(68px,6.5vw,118px) clamp(52px,8vh,78px)}
+  .chapter-page .slide-inner{gap:clamp(8px,1.7vh,18px)}
+  .chapter-page .chapter-number{font-size:clamp(44px,12vh,120px)}
+  .chapter-page h2{font-size:clamp(24px,min(3vw,5.6vh),50px)}
+  .chapter-page .description{font-size:clamp(13px,min(1.4vw,2.6vh),21px)}
+  .chapter-page .index-item{min-height:0;padding:clamp(7px,1.45vh,13px) 13px}
+  .chapter-page .chapter-lessons{gap:clamp(5px,1vh,9px) 9px}
+}
 .chapter-number{font-size:clamp(54px,8vw,120px);line-height:.95;font-weight:820;letter-spacing:-.05em;color:var(--green)}
 .chapter-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;max-width:900px}
 .chapter-lessons .index-item{background:#ffffffc4;border:1px solid #21965020;min-height:44px;font-size:clamp(12px,.95vw,14px)}
@@ -166,7 +175,24 @@ function chapterPage(s){const c=chapters.find(c=>c.id===s.chapter);return `<div 
 const imageLabel=(s,n)=>s.imageLabels?.[n]||'Passo '+(n+1+(s.stepOffset||0));
 function screenCards(s){return `<div class="captures ${s.customSteps?'four-steps':''}">${s.images.map((src,n)=>`<button class="capture" data-img="${n}" aria-label="Ampliar imagem ${n+1}"><span class="step-tag">${s.imageLabels?.[n]?safe(s.imageLabels[n]):(s.customSteps||s.images.length>1)?'Passo '+(n+1+(s.stepOffset||0)):'Ver tela EVO'}${s.customSteps||!s.pages?.[n]?'':' · pág. '+s.pages[n]}</span><img src="${src}" alt="${s.customSteps?'Captura do EVO — passo '+(n+1+(s.stepOffset||0)):'Captura original da página '+s.pages[n]+' do treinamento EVO'}" loading="eager" onerror="this.closest('.capture').hidden=true"><span class="zoom-cue">↗ Ampliar</span></button>`).join('')}</div>`}
 function content(s){if(s.type==='lesson')return lesson(s);if(s.type==='chapter')return chapterPage(s);if(s.type==='cover')return `<div class="slide-inner"><img class="official-logo" src="images/shared/logo.jpg" alt="Logo oficial Studio ECO" /><div class="eyebrow">STUDIO ECO · SAÚDE & FITNESS</div><h1>TREINAMENTO:<br><span class="green">PASSO A PASSO EVO</span></h1><p class="description">${safe(s.description)}</p><div class="hint">Avance pela seta ou escolha um assunto no índice.</div></div>`;if(s.type==='end')return `<div class="slide-inner end"><div class="quote">“A eficiência é fazer melhor aquilo que já estamos fazendo.”</div><div class="small-source">— Peter Drucker</div><p class="green" style="font-weight:700;font-size:clamp(14px,1.4vw,20px);margin-top:16px;">Feito por Miguel Moreira</p></div>`;if(s.type==='visual')return `<div class="slide-inner visual"><div class="eyebrow">${safe(s.section)} · Tutorial visual</div><h2>${safe(s.title)}</h2><p class="description">${safe(s.description)}</p>${screenCards(s)}</div>`;return `<div class="slide-inner"><div class="eyebrow">${safe(s.section)} · Como fazer</div><h2 class="green">${safe(s.title)}</h2><div class="route"><div class="little-label">Orientação no sistema EVO</div><p class="description">${safe(s.description)}</p></div>${s.type==='info'&&s.images.length===1?'<div class="hint">← Navegue para consultar o print do sistema →</div>':''}</div>`}
-function go(i){if(i<0||i>=slides.length)return;active=i;document.querySelector('.top')?.classList.toggle('intro-clean',i===0);$('slide').classList.remove('active');setTimeout(()=>{$('slide').classList.toggle('lesson-page',slides[i].type==='lesson');$('slide').innerHTML=content(slides[i]);$('slide').querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>go(Number(b.dataset.slide)));$('slide').scrollTop=0;$('slide').classList.add('active');$('slide').querySelectorAll('[data-img]').forEach(el=>el.addEventListener('click',()=>showImage(Number(el.dataset.img))));},115);$('counter').textContent=`PÁGINA ${String(i+1).padStart(2,'0')} / ${slides.length}`;$('progress').style.width=((i+1)/slides.length*100)+'%';$('prev').disabled=i===0;$('next').disabled=i===slides.length-1;$('dots').innerHTML=Array.from({length:9},(_,j)=>`<i class="${j===Math.min(8,Math.floor(i/slides.length*9))?'on':''}"></i>`).join('');history.replaceState(null,'','#slide-'+(i+1));}
+function go(i){if(i<0||i>=slides.length)return;active=i;document.querySelector('.top')?.classList.toggle('intro-clean',i===0);$('slide').classList.remove('active');setTimeout(()=>{$('slide').classList.toggle('lesson-page',slides[i].type==='lesson');$('slide').classList.toggle('chapter-page',slides[i].type==='chapter');$('slide').innerHTML=content(slides[i]);$('slide').querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>go(Number(b.dataset.slide)));$('slide').scrollTop=0;fitSlide();$('slide').classList.add('active');$('slide').querySelectorAll('[data-img]').forEach(el=>el.addEventListener('click',()=>showImage(Number(el.dataset.img))));},115);$('counter').textContent=`PÁGINA ${String(i+1).padStart(2,'0')} / ${slides.length}`;$('progress').style.width=((i+1)/slides.length*100)+'%';$('prev').disabled=i===0;$('next').disabled=i===slides.length-1;$('dots').innerHTML=Array.from({length:9},(_,j)=>`<i class="${j===Math.min(8,Math.floor(i/slides.length*9))?'on':''}"></i>`).join('');history.replaceState(null,'','#slide-'+(i+1));}
+// Reduz o conteúdo aos poucos até caber na altura da tela. No celular a página rola normalmente.
+const phoneLayout = matchMedia('(max-width: 700px), (max-height: 520px) and (pointer: coarse)');
+function fitSlide() {
+  const slide = $('slide'), inner = slide.querySelector('.slide-inner'), text = slide.querySelector('.lesson-text');
+  const target = text || inner;
+  if (!target) return;
+  target.style.zoom = '';
+  if (phoneLayout.matches) return;
+  const style = getComputedStyle(slide);
+  const available = slide.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const overflows = () => text
+    ? text.scrollHeight > text.clientHeight + 1
+    : inner.lastElementChild.getBoundingClientRect().bottom - inner.firstElementChild.getBoundingClientRect().top > available + 1;
+  for (let zoom = .97; overflows() && zoom >= .6; zoom -= .03) target.style.zoom = zoom.toFixed(2);
+}
+addEventListener('resize', fitSlide);
+document.fonts?.ready.then(fitSlide);
 function setZoom(enlarged) {
   const stage = $('imageStage');
   stage.style.setProperty('--original-width', $('expandedImage').naturalWidth + 'px');
